@@ -2,6 +2,10 @@ import mongoose from "mongoose"
 
 const employeesSchema = new mongoose.Schema({
     
+    code : {
+        type: Number,
+        required: true
+    },
     name : {
         type: String,
         required: true

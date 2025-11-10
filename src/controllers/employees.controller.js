@@ -1,12 +1,13 @@
-import { employeeModel } from "../models/employee.model";
+import { employeeModel } from "../models/employees.model.js";
 import bcryptjs from "bcryptjs";
 
 export const postEmployee = async (request, response) => {
     try {
-        const {name, lastName1, lastName2, departmentCode} = request.body;
+        const {code, name, lastName1, lastName2, departmentCode} = request.body;
         const codedDepartment = await bcryptjs.hash(departmentCode, 10)
 
         await employeeModel.create({
+            code,
             name,
             lastName1,
             lastName2,
@@ -26,13 +27,13 @@ export const postEmployee = async (request, response) => {
     }
 }
 
-export const getAllEmployee = async (request, response) => {
+export const getAllEmployees = async (request, response) => {
     try {
-        const allEmployee = await employeeModel.find();
+        const allEmployees = await employeeModel.find();
 
         return response.status(200).json({
             "mensaje": "Petición exitosa",
-            "data": allEmployee
+            "data": allEmployees
         });
 
     } catch (error) {

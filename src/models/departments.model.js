@@ -1,6 +1,6 @@
 import mongoose from "mongoose"
 
-const departmentSchema = new mongoose.Schem({
+const departmentSchema = new mongoose.Schema({
 
     image: {
         type:String,
